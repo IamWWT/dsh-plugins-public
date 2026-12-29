@@ -13,7 +13,7 @@ DSH 定时任务插件：给**提示词**设定发送计划（单次 / 每天 / 
 本插件不重写调度，只补官方没有的四件事——**管理表单、有效期、执行状态观察、通知联动**，
 并让「定时任务」页取代官方「自动化任务」入口。
 
-现行源码版本 **0.10.26**（核对官方会话目标，增加周期任务次日归档。0.10.20 起适配上游 Schedule v2 契约：`create(request{timing,target})` / `edit` /
+现行源码版本 **0.10.27**（核对官方会话目标，增加周期任务次日归档。0.10.20 起适配上游 Schedule v2 契约：`create(request{timing,target})` / `edit` /
 catalog 条目 `target.sessionId`——修复 11-01 上游升级后新建、轮转、恢复默认、编辑删除全部失效的故障）；
 主区任务页可滚动至列表末尾，设置中的内嵌列表跟随设置页滚动。集成方显式发布预置提示词会更新恢复默认的基线。0.10.11 已修复预置任务恢复时重复创建的问题。
 版本历史见 [CHANGELOG.md](CHANGELOG.md)。
@@ -110,8 +110,7 @@ pnpm check && npm pack        # 门禁构建 + 八组测试 + 打包 → dsh-sch
 # 重启后验收：node scripts/verify-v2-restart.mjs --token <启动token> --expect 0.10.13
 
 # Ubuntu 源码版（CLI 不在 PATH；脚本默认 DSH_HOME=~/.dsh、profile=web）
-DSH_CLI=<cli 绝对路径> ops/linux/install-plugin.sh \
-  dsh-plugins-public/dsh-scheduled-send/dsh-scheduled-send-0.10.13.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-plugins-public/dsh-scheduled-send/dsh-scheduled-send-0.10.13.tgz
 
 # Windows 桌面版
 "<安装目录>/resources/runtime/cli/bin/dsh.cmd" plugin --profile desktop add <tgz 绝对路径>
@@ -146,7 +145,7 @@ pnpm e2e                # 端到端 API：node scripts/e2e-3082.mjs [base] --tok
 
 | 环境 | 支持度 | 验证状态 |
 |---|---|---|
-| `ubuntu-4090`（源码构建，127.0.0.1:3082 + CF Tunnel 公网） | 全量 | 生产 `~/.dsh/profiles/web` 已装 **0.10.24**（0.10.26 已适配宿主 0.4.0，待装）。2026-12-12 重启后在 3082 登录实测，六条周期任务保留原官方目标，编辑表单正确显示逐次新开会话与默认开启的次日归档。实际归档写入在 3084 隔离实例实测。 |
+| `ubuntu-4090`（源码构建，127.0.0.1:3082 + CF Tunnel 公网） | 全量 | 生产 `~/.dsh/profiles/web` 已装 **0.10.27**（0.10.27 已适配宿主 0.4.0-rc.1 并安装）。2026-12-12 重启后在 3082 登录实测，六条周期任务保留原官方目标，编辑表单正确显示逐次新开会话与默认开启的次日归档。实际归档写入在 3084 隔离实例实测。 |
 | `windows-lite`（官方桌面版 profile `desktop`） | 全量 | **未在 Windows 实测**。调度跑在桌面 host 进程内，「离开电脑仍触发」前提是 dsh 进程保持运行；装完须**托盘退出后重开**才生效 |
 
 - 数据层：官方 `storages/schedule.json`（任务真身）+ `<stateDir>/tasks-meta.json`（插件元数据），
@@ -265,7 +264,7 @@ per-run 轮转 = 删旧官方任务建新任务，于是官方 `history()` 对�
 
 ### 定时研究报告预置
 
-管理根的 `ops/linux/register-research-reports.mjs` 通过 Scheduled Send 的公开接口注册两个 `builtin: true` 预置。需要报告工作台 0.7.14 的内置模板、可用的办公模式和 DeepSeek 官方 Flash。每次新建任务会话，研究、独立评审和交付按同一报告窗口执行。
+管理根的注册脚本通过 Scheduled Send 的公开接口注册两个 `builtin: true` 预置。需要报告工作台 0.7.14 的内置模板、可用的办公模式和 DeepSeek 官方 Flash。每次新建任务会话，研究、独立评审和交付按同一报告窗口执行。
 
 | 任务 | 上海时区计划 | 取数范围 | PDF 和 DOCX 子目录 |
 |---|---|---|---|

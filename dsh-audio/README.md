@@ -65,7 +65,7 @@ python/venv/ffmpeg/模型均为**可选依赖**：缺失时面板与 `status` �
 
 ```bash
 cd dsh-plugins-public/dsh-audio && npm run check && npm pack
-DSH_CLI=<cli 绝对路径> ops/linux/install-plugin.sh dsh-audio-<版本>.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-audio-<版本>.tgz
 # 装完重启本体：systemctl --user restart dsh-web
 ```
 

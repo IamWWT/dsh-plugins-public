@@ -36,7 +36,7 @@ date: 2026-11-12
 工程活动工艺全流程的通用术语（BRD / SAD / FTR / CTR 等交付物缩写、七阶段定义）
 以标准真源为唯一权威，本文不复制：
 
-`dsh-agent-presets/modes/engineering/standards/documentation.md`（§3 交付物前缀表）
+`dsh-agent-presets/app/modes/engineering/standards/documentation.md`（§3 交付物前缀表）
 
 ## 相关
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-desktop-stream",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "DSH 桌面串流插件：通过 DSH web 页面远程观看并（显式确认后）控制本机 X11 桌面。两条通道：**兼容（VNC）**= Host 侧托管 x11vnc 子进程（仅绑回环、随机密码、退出即删）+ vendored noVNC，默认只串流一个窗口（`-id`，避免同屏镜像套娃）；**流畅（H.264 60fps）**= 本机 ffmpeg libx264 **软编**（zerolatency、1 秒 GOP）+ 自研 Annex B→access unit 切分 + WebSocket 推帧 + 浏览器 WebCodecs 解码到 canvas，绕开「Cloudflare 隧道只转 HTTP/WS、不转 UDP 所以上不了标准 WebRTC」的限制。两条通道都默认只读、控制需二次确认、5 分钟无输入自动退回只读、断开即停流。",
   "keywords": [
     "dsh",

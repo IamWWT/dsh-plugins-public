@@ -1,6 +1,6 @@
 {
   "name": "dsh-kb",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "DSH / agent 侧的 dsh-kb 记忆核心：`~/.dsh-kb` 记忆库的结构 / 校验 / 本地检索 / 生命周期 / 读闸门 / 写边界。 提供 `kb` 子命令 CLI 与 DSH 原生工具注册；检索只做本地加权 —— 语义 / 跨库召回由模型直接调 `mcp__engivault__*`。",
   "keywords": [
     "dsh",

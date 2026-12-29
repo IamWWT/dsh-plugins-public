@@ -633,7 +633,7 @@ interface PanelStateV2 extends PanelState {
 **up（0.1.5 → 0.2.0）**：
 
 1. 开发完成：`pnpm check` 全绿（含 build.mjs 新增工具名探针）+ 5 组测试全绿 → `npm pack` 得 `dsh-agent-browser-0.2.0.tgz`。
-2. CLI 安装（`ops/linux/install-plugin.sh <tgz> --apply`）；删旧 0.1.5 tgz 与改 profile 依赖行**同一步**。
+2. CLI 安装（`cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/<tgz>`）；删旧 0.1.5 tgz 与改 profile 依赖行**同一步**。
 3. `readlink -f` 解析实体 + 主指纹 `grep -c 'javascriptDialogOpening' lib/index.js` ≥1。
 4. 用户同意后重启 `dsh-web` → 验收：工具清单 18 个、`/api/agent-browser.health`、`state.tabs[]` 存在、弹窗页不再卡死（实测一次 alert）。
 

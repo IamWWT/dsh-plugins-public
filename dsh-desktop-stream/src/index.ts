@@ -6,7 +6,7 @@ import type { DesktopStreamSettings } from './shared/contracts.ts'
 
 export const name = 'dsh-desktop-stream'
 
-export const VERSION = '0.4.5'
+export const VERSION = '0.4.6'
 
 export const inject = ['webServer']
 

@@ -7,7 +7,7 @@
 > 两条通道都**默认只串流一个窗口**（整屏串流会让你在同一块屏幕上看到"自己"的镜像套娃），
 > 默认只读，接管控制需二次确认，5 分钟无输入自动退回只读，断开即停流。
 
-版本：`0.4.5`（源码 `VERSION`、tgz 文件名、profile 依赖行三处同步，见 §7）
+版本：`0.4.6`（源码 `VERSION`、tgz 文件名、profile 依赖行三处同步，见 §7）
 
 ## 1. 它解决什么
 
@@ -184,13 +184,13 @@ ffmpeg -f x11grab -framerate 60 -i :0.0[+X,Y] -video_size WxH
 ```bash
 cd dsh-plugins-public/dsh-desktop-stream
 pnpm check          # 构建 + 双 tsconfig 类型 + 单测 + 冒烟（全绿才继续）
-npm pack            # 生成 dsh-desktop-stream-0.4.5.tgz
+npm pack            # 生成 dsh-desktop-stream-0.4.6.tgz
 ```
 
 Ubuntu（源码版；CLI 不在 PATH）：
 
 ```bash
-DSH_CLI=<dsh 绝对路径> ops/linux/install-plugin.sh /abs/path/dsh-desktop-stream-0.4.5.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add /abs/path/dsh-desktop-stream-0.4.6.tgz
 # 装完需重启本体（需要用户同意）：systemctl --user restart dsh-web
 ```
 
@@ -378,7 +378,7 @@ QualityLevel/CompressLevel 伪编码完成 —— LibVNCServer 认这两个伪�
 重打包**必须升版本号**（同版本号 pnpm 按 integrity 判定"已最新"，不重新解压 → 残留旧布局）。
 
 ```bash
-grep -rn "0.4.5" README.md CHANGELOG.md docs package.json src/index.ts
+grep -rn "0.4.6" README.md CHANGELOG.md docs package.json src/index.ts
 grep -n "dsh-desktop-stream" ~/.dsh/profiles/web/package.json
 ```
 

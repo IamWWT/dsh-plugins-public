@@ -51,7 +51,7 @@ dsh 的 agent 动态数据其实齐了：`ctx.agents` 有存活表与状态，�
 ```bash
 npm run check                 # 构建 + 类型 + 测试
 npm pack                      # 产出 dsh-agent-status-0.1.6.tgz
-DSH_CLI=<dsh cli 绝对路径> ../../ops/linux/install-plugin.sh "$PWD/dsh-agent-status-0.1.6.tgz" --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add "$PWD/dsh-agent-status-0.1.6.tgz"
 ```
 
 插件自带 `cordis.patch.yml`，安装后由 bundle 层 insert 一行；机器级覆盖写在

@@ -25,7 +25,7 @@ export const name = 'dsh-kb'
 
 export const inject = ['tools', 'systemPrompt']
 
-export const VERSION = '0.5.3'
+export const VERSION = '0.5.4'
 
 const CACHE_TTL = 3000
 let cache: { root: string; at: number; index: VaultIndex } | null = null

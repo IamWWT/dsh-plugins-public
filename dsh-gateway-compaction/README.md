@@ -9,7 +9,7 @@ waterfall 的 `native-compaction.js` 中间件（只接管 `purpose === 'compact
 英文文档见 [`README.en.md`](./README.en.md)。1.x 的 fetch 改写时代叙述已归档到
 [docs/history/归档-20261013.md](docs/history/归档-20261013.md)（非现行操作手册）。
 
-## 当前能力（2.3.0）
+## 当前能力（2.3.1）
 
 | 能力 | 作用 | 代码依据 |
 |---|---|---|
@@ -71,8 +71,7 @@ npm pack                      # 产出 dsh-gateway-compaction-<version>.tgz
   `pnpm install` 会因悬空引用整单失败）。
 - **生效方式**：host 代码改动必须 **`systemctl --user restart dsh-web`**（需用户同意）才生效；
   `client.js` 改动刷新页面即可。
-- 卸载：`dsh plugin --profile web rm dsh-gateway-compaction`（本机 `dsh` 不在 PATH，需按工作区
-  `docs/linux.md` §1.3 用 `DSH_CLI` 显式指定 CLI 路径）。
+- 卸载：`cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web rm dsh-gateway-compaction`（本机 `dsh` 不在 PATH）。
 - **2.3.0（DSH 0.4.0 兼容版，2026-12-24）**：适配上游 0.4.0-alpha.1 的破坏性改动——见 `CHANGELOG.md`。peer 上限放开到 `<0.5.0-0`；未装入任何 profile，待安装验收。
 - **2.2.2（DSH 0.3.0 兼容版，2026-12-12）**：仅扩大 peer 范围放行 0.3.x,源码逻辑未变。已 CLI 装入生产 `~/.dsh/profiles/web`（2026-12-12 重启生效），`readlink -f` 实体 2.2.2、装配图确认 gateway-compaction 加载、启动无 incompatible 警告。
 - 2.2.1 实装记录：profile `web` 依赖行指向 `dsh-gateway-compaction-2.2.1.tgz`；安装实体 2.2.1（2026-12-08 复核），dsh-web 2026-12-07 21:33 重启后加载。
@@ -122,7 +121,7 @@ License：MIT，见 [`LICENSE`](./LICENSE)。
 
 ## 版本号
 
-**2.3.0**（`package.json` / `index.js` 的 `VERSION` / 本文件 / `CHANGELOG.md` / tgz 文件名 /
+**2.3.1**（`package.json` / `index.js` 的 `VERSION` / 本文件 / `CHANGELOG.md` / tgz 文件名 /
 profile 依赖行五处一致）。
 
 - 2.1.2（2026-11-13）：只修 `check` 脚本（原 `node scripts/check.mjs` 指向不存在的文件，导致整个仓的

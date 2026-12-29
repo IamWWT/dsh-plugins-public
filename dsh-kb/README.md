@@ -153,15 +153,14 @@ cd ~/Downloads/aigc/proj/deepseek/dsh-plugins-public/dsh-kb
 ./scripts/install.sh --link-cli      # 顺带把 kb 软链到 ~/.local/bin
 ```
 
-脚本自动：补 `pnpm 11` / `node ≥22` 的 PATH、定位 `dsh` CLI、调用管理根
-`ops/linux/install-plugin.sh`、校验 profile `package.json` 与 node_modules 链接是否悬空。
-可覆盖 `DSH_CLI` / `DSH_HOME` / `DSH_PROFILE` / `DEEPSEEK_ROOT`。
+脚本自动：补 `pnpm 11` / `node ≥22` 的 PATH、定位 `dsh` CLI、调用 `pnpm dsh plugin --profile web add`、校验 profile `package.json` 与 node_modules 链接是否悬空。
+可覆盖 `DSH_HOME` / `DSH_PROFILE` / `DEEPSEEK_ROOT`。
 
 手工等价命令（脚本只是把它们串起来）：
 
 ```bash
 node scripts/build.mjs --typecheck && npm pack
-DSH_CLI=<cli 绝对路径> ../../ops/linux/install-plugin.sh dsh-kb-0.4.5.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-kb-0.5.4.tgz
 systemctl --user restart dsh-web
 ```
 
@@ -285,7 +284,7 @@ kb restore 20261128T173015123Z-06-沉淀__过期草稿            # 原子移回
 
 ## 已知限制
 
-- 不写正文：不提供 create/update/ingest/deprecate；沉淀走 `memory-on-demand` 协议（`dsh-agent-presets/skills/memory-on-demand/references/write-protocol.md`）。
+- 不写正文：不提供 create/update/ingest/deprecate；沉淀走 `memory-on-demand` 协议（`dsh-agent-presets/app/skills/memory-on-demand/references/write-protocol.md`）。
   `write-check` 只做写前结构校验，不替你写文件。
 - 本地检索只有**全路径/标题/正文加权子串**匹配 + frontmatter 过滤，无 BM25/向量；语义质量归 EngiVault。
 - `load` 的 600 字/篇、4 篇上限是**硬约束**：长卡只给摘要，要看全文用 `kb get`。

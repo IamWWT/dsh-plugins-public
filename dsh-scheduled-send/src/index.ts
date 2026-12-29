@@ -6,7 +6,7 @@ export const name = "scheduled-send";
 
 export const inject = ["webServer", "schedule", "sessionController", "workspaceRegistry", "sessions"];
 
-export const VERSION = "0.10.26";
+export const VERSION = "0.10.27";
 
 export { ScheduleBridge, type ExecutionUpdate } from "./host/bridge.ts";
 export type { TaskMeta } from "./host/meta.ts";

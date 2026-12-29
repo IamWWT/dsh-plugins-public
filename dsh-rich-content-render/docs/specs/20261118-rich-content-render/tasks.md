@@ -92,7 +92,7 @@
 - [x] 0.4.0 教训：打包后发现 zoom 按钮漏 textContent（B2 红）→ 修复后**升版本 0.4.1**
       重新构建/打包/装隔离/验收（AGENTS：重打包必升版本，pnpm 按 integrity 判定）
 - [ ] 生产 3082 安装（待用户同意重启 `dsh-web`）：
-      `DSH_CLI=<cli> ops/linux/install-plugin.sh dsh-rich-content-render-0.4.1.tgz --apply`
+      `cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-rich-content-render-0.4.1.tgz`
       → 重启 → 真页面复核（放大按钮 / 24× / 明暗反差）→ 同步删除 0.3.0 旧 tgz
       → 更新生产 profile 依赖行
 

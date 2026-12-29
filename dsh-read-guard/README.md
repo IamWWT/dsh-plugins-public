@@ -90,9 +90,9 @@ npm pack                  # 出 tgz
 | 环境 | 状态 | 证据 |
 |---|---|---|
 | 3082 `web` profile | **当前装 0.1.0；0.2.0 已打包未安装**（`.dsh` 豁免，等统一安装 + 重启） | `~/.dsh/profiles/web/package.json`：依赖 `"dsh-read-guard": "file:…/dsh-read-guard-0.1.0.tgz"` 与 bundles 末项 `dsh-read-guard`；实体 `node_modules/.pnpm/dsh-read-guard@file+…/package.json` = `0.1.0`；3082 日志 `~/.dsh/logs/dsh-web.out.log` 有 `[dsh-read-guard] ready：read/read_image/write/edit/apply_patch 路径 + bash/pwsh 命令行` 与 `[dsh-read-guard] denied …`（含 `dsh-read-guard` 的行 127 处） |
-| 1219 离线直跑包（13 插件） | **未装** | `deploy/offline/native/plugins.list`、`bundles.list` 均无 `dsh-read-guard`；1219 pkg 的 `dsh-home/profiles/web/package.json` 里 `grep -c dsh-read-guard` = 0 |
+| 1219 离线直跑包（13 插件） | **未装** | `dsh-deploy/offline/native/plugins.list`、`bundles.list` 均无 `dsh-read-guard`；1219 pkg 的 `dsh-home/profiles/web/package.json` 里 `grep -c dsh-read-guard` = 0 |
 
-**建议**：下次重打离线直跑包时把它加进去（`deploy/offline/native/plugins.list` + `bundles.list` 各一行；tgz 7.7 KB，**无新增运行时依赖**：只用宿主 `ctx.tools.guard`、`inject: ['tools']`，无 client 模块/无 UI），代价≈0；**本轮未擅自改包**，也不建议在 1219 补丁里硬塞手工拷贝（离线机无 pnpm store，手工改 profile 依赖行 + node_modules 属受控例外的额外风险）。
+**建议**：下次重打离线直跑包时把它加进去（`dsh-deploy/offline/native/plugins.list` + `bundles.list` 各一行；tgz 7.7 KB，**无新增运行时依赖**：只用宿主 `ctx.tools.guard`、`inject: ['tools']`，无 client 模块/无 UI），代价≈0；**本轮未擅自改包**，也不建议在 1219 补丁里硬塞手工拷贝（离线机无 pnpm store，手工改 profile 依赖行 + node_modules 属受控例外的额外风险）。
 
 **如要加，行为影响与代价**：
 

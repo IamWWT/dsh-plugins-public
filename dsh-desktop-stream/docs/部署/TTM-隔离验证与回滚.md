@@ -48,7 +48,7 @@ cd dsh-plugins-public/dsh-desktop-stream && pnpm check && npm pack
 
 # 2) 安装（Ubuntu 源码版；CLI 不在 PATH）
 cd ../..
-DSH_CLI=<dsh 绝对路径> ops/linux/install-plugin.sh <abs>/dsh-desktop-stream-0.4.0.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add /abs/dsh-desktop-stream-0.4.0.tgz
 
 # 3) 重启本体（**先征得用户同意**）
 systemctl --user restart dsh-web
@@ -68,7 +68,7 @@ curl -s 127.0.0.1:3082/api/desktop-stream/status -b "<管理员 cookie>"   # 期
 
 > ⚠️ **升级注意（0.4.0）**：插件目录只保留当前 1 份 tgz，旧包（0.1.0 / 0.2.0 / 0.3.0 / 0.3.1）都已删。若 profile 的依赖行仍指向
 > 已删的 tgz（例如 `dsh-desktop-stream-0.3.1.tgz`），**任何 `pnpm install` 都会 ENOENT** —— 必须与装 0.4.0 **同一步**改写依赖行
-> （`install-plugin.sh … --apply` 会一并改写；不要只删包不换引用）。
+> （`pnpm dsh plugin --profile web add` 会一并改写；不要只删包不换引用）。
 >
 > 0.4.0 是**合并版**（H.264 通道 + 0.3.1 的画质档位/自适应），隔离验证步骤与端口见
 > `ops/validation/desktop-stream-merge-20261030/README.md`（端口 3100，独立 `DSH_HOME`）。
@@ -76,7 +76,7 @@ curl -s 127.0.0.1:3082/api/desktop-stream/status -b "<管理员 cookie>"   # 期
 ## 3 回滚
 
 ```bash
-DSH_CLI=<dsh 绝对路径> dsh plugin --profile web rm dsh-desktop-stream
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web rm dsh-desktop-stream
 systemctl --user restart dsh-web      # 需用户同意
 rm -rf ~/.dsh/desktop-stream          # 可选：删审计与状态目录
 ```

@@ -343,7 +343,7 @@ properties of undefined (reading 'manager')"。
 `tsconfig.client.json` 显式 `paths` 指向 harness 的 `@types/react`（CMP §2.1 允许的平台侧依赖声明）。
 
 **防再犯**：禁止在 home 根/工作区根/上级目录安装 npm 包；工具依赖统一放
-`ops/local/tools/`（已写入 `docs/linux.md`）；插件 client tsconfig 一律显式声明平台类型来源。
+`ops/local/tools/`（旧 `docs/linux.md` 已随 2026-12 拆仓移除）；插件 client tsconfig 一律显式声明平台类型来源。
 
 ### 测试坑 0804：jsdom 定时器捕获晚于首个 effect
 

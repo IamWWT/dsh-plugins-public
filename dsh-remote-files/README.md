@@ -47,7 +47,7 @@
 
 ```bash
 cd dsh-plugins-public/dsh-remote-files && npm run check && npm pack    # 门禁 + 打包（改版本必升版本号）
-DSH_CLI=<dsh cli 绝对路径> ../../ops/linux/install-plugin.sh dsh-remote-files-0.1.1.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-remote-files-0.1.1.tgz
 # 重启本体需用户同意：systemctl --user restart dsh-web
 ```
 

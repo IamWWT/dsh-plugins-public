@@ -17,7 +17,7 @@
   `adapt.inject=true` + 短窗口只为验收加速，生产保持默认）
 - **未上生产**：按用户要求不装 `~/.dsh`、不重启 `dsh-web`（3082）、不做 git commit
 - 生产现状不变：`~/.dsh/profiles/web` 仍装 0.2.0，3082 跑的是更早的模块图。上生产时**同一步**把依赖行
-  改到 `dsh-desktop-stream-0.4.0.tgz`（`ops/linux/install-plugin.sh <tgz> --apply`，见 TTM §2），
+  改到 `dsh-desktop-stream-0.4.0.tgz`（`cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/<tgz>`，见 TTM §2），
   且旧版本 tgz 均已删 → 单独 `pnpm install` 会 ENOENT
 
 ## 上一轮状态（2026-10-30 第三轮 · 0.3.1，历史）
@@ -31,7 +31,7 @@
 - **未上生产**：按用户要求不装 `~/.dsh`、不重启 `dsh-web`（3082）、不做 git commit；
   改动已 `git add` 进索引（工作树里的 0.3.0 → 0.3.1 全量改动，未提交）
 - 生产现状：`~/.dsh/profiles/web` 仍装 **0.2.0 已装未重启**（3082 跑的是更早的模块图）。
-  上生产时**必须同一步**把依赖行改到 `dsh-desktop-stream-0.3.1.tgz`（`ops/linux/install-plugin.sh <tgz> --apply` 会一并改写，见 TTM §2），
+  上生产时**必须同一步**把依赖行改到 `dsh-desktop-stream-0.3.1.tgz`（`cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/<tgz>` 会一并改写，见 TTM §2），
   且 0.2.0/0.3.0 的 tgz 都已删 → 单独跑 `pnpm install` 会 ENOENT。
 
 ## 上一轮状态（2026-10-30 第二轮 · 0.3.0，历史）

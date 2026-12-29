@@ -56,7 +56,7 @@ pnpm install --store-dir <工作区内的 pnpm store>
 pnpm check              # 构建 + 双端门禁 + 冒烟 + typecheck
 npm pack                # → dsh-rich-content-render-0.6.7.tgz
 # Ubuntu（源码版，需用户同意后重启）
-DSH_CLI=<cli 绝对路径> ops/linux/install-plugin.sh dsh-rich-content-render-0.6.7.tgz --apply
+cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/dsh-rich-content-render-0.6.7.tgz
 systemctl --user restart dsh-web
 # Windows（桌面版）：dsh.cmd plugin --profile desktop add <abs tgz>，然后托盘退出重开应用
 ```

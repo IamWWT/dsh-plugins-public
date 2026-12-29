@@ -265,7 +265,7 @@ pnpm check                               # = build.mjs + unit-core
 - 9500 真实登录：admin 登录成功进入 `/skills?tab=terminal`，截图保存在 `docs/测试/evidence/9500-login-success.png`。
 - `browser_close` 后再次 `browser_open` 仍复用登录态；DSH 重启后同样保持。
 - 右侧栏 `agent-browser` 自动展开由 client bundle 测试与实际 `browser_*` 调用触发；未在 Windows 桌面实测。
-- **安装只走 CLI**：`DSH_CLI=<cli 绝对路径> ops/linux/install-plugin.sh <tgz> --apply`。
+- **安装只走 CLI**：`cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web add <abs>/<tgz>`。
   装完必须 `readlink -f ~/.dsh/profiles/web/node_modules/dsh-agent-browser` 解析软链、
   对**实体**核版本 + 一个本次独有的构建字符串；**重打包必升版本号**（同版本 repack 会被 pnpm
   判「已最新」不重解压，残留缺 `lib/` 的旧布局 → 启动即 `ERR_MODULE_NOT_FOUND`）。

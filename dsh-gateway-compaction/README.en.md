@@ -78,8 +78,7 @@ npm pack                      # produces dsh-gateway-compaction-<version>.tgz
   the old tgz third — all three in one step, otherwise any `pnpm install` fails on the dangling reference.
 - **Taking effect**: host-side changes require `systemctl --user restart dsh-web` (with the user's
   consent); `client.js` changes only need a page reload.
-- Remove: `dsh plugin --profile web rm dsh-gateway-compaction` (on this machine `dsh` is not on
-  `PATH`; point `DSH_CLI` at the CLI explicitly, as described in the workspace's `docs/linux.md` §1.3).
+- Remove: `cd ../deepseek-harness && DSH_HOME=~/.dsh pnpm dsh plugin --profile web rm dsh-gateway-compaction` (`dsh` is not on `PATH` on this machine).
 - This machine's installed version: the `web` profile dependency points at
   `dsh-gateway-compaction-2.1.1.tgz`; on 2026-11-12 it was installed and `dsh-web` was restarted,
   and the 3082 page shows v2.1.1 with 8 settings groups.

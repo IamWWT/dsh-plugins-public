@@ -10,7 +10,7 @@ date: 2026-10-08
 # dsh-scheduled-send — 文档总览
 
 > 本目录按**工程活动工艺全流程**组织（八段闭环 + 管理类文档正交）。
-> 规则真源：`dsh-agent-presets/modes/engineering/standards/documentation.md`。
+> 规则真源：`dsh-agent-presets/app/modes/engineering/standards/documentation.md`。
 
 ## 阶段总览
 
