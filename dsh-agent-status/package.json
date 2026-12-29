@@ -1,0 +1,56 @@
+{
+  "name": "dsh-agent-status",
+  "version": "0.1.6",
+  "description": "Agent 运行动态看板（右侧栏页签）：宿主直接读 ctx.agents 与各会话投影，列出每个存活子 agent 的状态、耗时、轮次/步骤、token 与排队消息；Agent 调 show_agent_status 即把面板掀到用户眼前，点行可打开该子会话。只读、不唤醒冷会话。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "subagent",
+    "agent-status",
+    "sidebar",
+    "observability"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@types/node": "22.20.4",
+    "@types/react": "19.3.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node test/state.test.mjs && node test/activity.test.mjs",
+    "check": "npm run build && npm test",
+    "pack": "node build.mjs && npm pack"
+  }
+}

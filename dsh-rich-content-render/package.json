@@ -1,0 +1,62 @@
+{
+  "name": "dsh-rich-content-render",
+  "version": "0.6.7",
+  "description": "把 DSH web 里的富内容围栏就地渲染：```mermaid 出图、```svg 出图、```html 在 iframe 沙箱里预览（对话 / 文档预览 / 报告预览通用）。纯客户端插件：只在官方代码块旁追加自管节点，不修改宿主渲染；mermaid 与 DOMPurify 打包成宿主原生惰性 chunk，HTML 预览复用 DSH 的 iframe sandbox 语义（静态 sandbox=\"\"、含脚本时 allow-scripts，绝不直接注入主页面），运行期零外网请求。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mermaid",
+    "svg",
+    "html",
+    "markdown",
+    "diagram",
+    "sandbox"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "docs/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "cordis.patch.yml",
+    "tsconfig.json",
+    "test/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node test/smoke-test.mjs && node test/render-modes.mjs",
+    "check": "node build.mjs && node scripts/typecheck.mjs && node test/smoke-test.mjs && node test/render-modes.mjs",
+    "pack": "node build.mjs && npm pack"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@types/node": "22.20.4",
+    "dompurify": "3.3.1",
+    "esbuild": "0.28.2",
+    "mermaid": "11.17.2",
+    "typescript": "5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

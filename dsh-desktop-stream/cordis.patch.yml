@@ -1,0 +1,35 @@
+- insert:
+  - id: desktop-stream
+    name: dsh-desktop-stream
+    inject:
+      - webServer
+      - connection
+    config:
+      vncBinary: x11vnc
+      display: ''
+      stateDir: ''
+      emptyStopMinutes: 0
+      reconnectGraceSeconds: 8
+      adapt:
+        sampleMs: 1000
+        windowSeconds: 6
+        cooldownSeconds: 15
+        lockSeconds: 60
+        rttWeakMs: 220
+        rttSurplusMs: 100
+        frameWeakMs: 400
+        frameSurplusMs: 120
+        bandwidthSurplusKBps: 600
+        inject: false
+      settings:
+        frameRate: 12
+        quality: balanced
+        streamScale: 0.5
+        windowScale: 1
+        autoDowngrade: true
+        autoAdapt: true
+        allowControl: true
+        allowLan: false
+        idleTimeoutMinutes: 5
+        auditRetain: 500
+        defaultTarget: window

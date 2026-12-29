@@ -1,0 +1,27 @@
+- insert:
+  - id: dsh-remote-files
+    name: dsh-remote-files
+    inject:
+      - connection
+    config:
+      roots:
+        - '~'
+      deny:
+        - '.ssh'
+        - '.gnupg'
+        - '.aws'
+        - '.kube'
+        - '.docker'
+        - '.password-store'
+        - '.local/share/keyrings'
+        - '.config/dsh'
+        - '.dsh'
+        - '.dsh'
+        - '.dsh-sync'
+        - 'id_rsa'
+        - 'id_ed25519'
+        - 'id_ecdsa'
+      maxUploadBytes: 83886080
+      maxListEntries: 2000
+      dataDir: ''
+      audit: true

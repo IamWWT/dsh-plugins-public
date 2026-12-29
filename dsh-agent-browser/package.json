@@ -1,0 +1,59 @@
+{
+  "name": "dsh-agent-browser",
+  "version": "0.2.4",
+  "description": "Agent 可操作的本机浏览器（Qoder 式右侧栏）：宿主用系统 Chromium/Chrome 经 CDP 直控，持久化 profile 复用登录态；右侧栏 agent-browser 页签每 500ms 显示当前 URL/标题与最新截图，Agent 开始操作时自动展开并切到该页签。不使用 Playwright / bsk。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "browser",
+    "cdp",
+    "chromium",
+    "agent-browser",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@types/node": "22.20.4",
+    "@types/react": "19.3.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node test/unit-core.test.mjs && node test/client-poll.test.mjs && node test/client-bundle.test.mjs",
+    "test:live": "node test/live-9500.test.mjs",
+    "check": "node build.mjs && node test/unit-core.test.mjs && node test/client-poll.test.mjs",
+    "pack": "node build.mjs && npm pack"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "dsh-skills-evolve",
+  "version": "0.2.10",
+  "description": "Skills 自我进化：复用宿主 ctx.schedule 每天定时扫描 skills 仓库（确定性检查 + 可选消融），把结果写成提案台账并投递摘要；只读执行、不自动改仓、不自行调用 LLM。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skills",
+    "schedule",
+    "evolve"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "skills/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node test/smoke-test.mjs",
+    "check": "npm run build && npm test",
+    "pack": "node scripts/build.mjs && npm pack"
+  }
+}

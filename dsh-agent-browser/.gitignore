@@ -1,0 +1,6 @@
+# 本插件局部忽略（顶层 .gitignore 已兜底 node_modules//lib/，此处显式声明便于单目录 clone）
+node_modules/
+lib/
+*.tgz
+*.log
+test-home/

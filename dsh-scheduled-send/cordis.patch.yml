@@ -1,0 +1,5 @@
+- insert:
+  - id: scheduled-send
+    name: dsh-scheduled-send
+    config:
+      stateDir: ""

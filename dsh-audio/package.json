@@ -1,0 +1,56 @@
+{
+  "name": "dsh-audio",
+  "version": "1.0.3",
+  "description": "DSH 本地音频套件：文字转语音（sherpa-onnx Matcha/Kokoro、Qwen3-TTS、llama.cpp 声音克隆、edge-tts 在线可选，纯 CPU）+ 语音转文字（faster-whisper large-v3 int8 + Silero VAD，纯 CPU）。一个包同时提供 TTS 与 ASR：右侧栏「文字转语音」「语音转文字」两个面板、Agent 工具 atts_status/atts_voices/atts_synthesize 与 atc_status/atc_transcribe、HTTP /api/audio-tts/* 与 /api/audio-transcriber/*。",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "index.js",
+    "src/",
+    "engines/tts/src/",
+    "engines/tts/scripts/",
+    "engines/tts/scripts_sidecar/tts_sidecar.py",
+    "engines/asr/src/",
+    "engines/asr/scripts/",
+    "engines/asr/scripts_sidecar/asr_sidecar.py",
+    "scripts/",
+    "README.md",
+    "CHANGELOG.md",
+    "cordis.patch.yml"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "audio",
+    "tts",
+    "asr",
+    "text-to-speech",
+    "speech-to-text",
+    "sherpa-onnx",
+    "whisper"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "smoke": "node test/smoke.mjs",
+    "check": "node scripts/build-client.mjs && node --check index.js && node --check src/client/index.mjs && bash -n engines/tts/scripts/setup-tts-env.sh && bash -n engines/asr/scripts/setup-asr-env.sh && python3 -m py_compile engines/tts/scripts_sidecar/tts_sidecar.py && python3 -m py_compile engines/asr/scripts_sidecar/asr_sidecar.py && node test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  }
+}

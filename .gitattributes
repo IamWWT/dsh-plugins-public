@@ -1,0 +1,13 @@
+# dsh-plugins monorepo 行尾策略（2026-09-26 建）
+#
+# 背景：本 monorepo 需在 ubuntu-4090 与 windows-lite 两侧同时可构建可提交，
+# 而两侧 core.autocrlf 默认值相反（Linux=false / Windows=true）。没有本文件时，
+# 「原始字节」类文件会在 Windows 侧被自动归一化，导致同一文件在两侧算出不同 blob，
+# 每次同步都产生假冲突。
+#
+# 默认不改变任何文件的入库内容：仅对下面这一类**原始字节**文件关掉行尾转换。
+# 若将来要引入 `* text=auto` 全仓策略，须先确认所有已入库 blob 的行尾形态
+# （本次入库时仅 .plugin-audit/_evidence/ 下的 .txt 是 CRLF 入库）。
+
+# 审计证据：HTTP 响应头等原始抓包，按字节原样保存，不做行尾转换。
+.plugin-audit/_evidence/*.txt -text

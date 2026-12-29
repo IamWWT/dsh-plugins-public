@@ -1,0 +1,32 @@
+- insert:
+  - id: subagent-resume
+    name: dsh-subagent-resume
+    inject:
+      - tools
+    config:
+      enabled: true
+      autoResume: true
+      autoSwitchModel: true
+      sameFailureLimit: 5
+      maxResumeAttempts: 5
+      backoffBaseMs: 30000
+      backoffMaxMs: 600000
+      perTreeConcurrency: 2
+      holdTtlMs: 21600000
+      sweepOnStartup: true
+      rebuildWindowDays: 7
+      rebuildStartupDelayMs: 8000
+      rebuildMaxSessions: 200
+      probeTtlMs: 300000
+      probeTimeoutMs: 2000
+      settleWaitMs: 1500
+      candidateLimit: 8
+      rankWeights: 'context=0.4,tools=0.25,reasoning=0.2,cost=0.15'
+      costTiers: ''
+      modelToolSupport: ''
+      modelAllowlist: ''
+      resumePrompt: '继续上次未完成的工作：接着断点往下做，不要重述已完成的部分。'
+      notifyChannel: ''
+      presetGuardEnabled: true
+      presetGuardToolName: 'subagent'
+      rejectSelfClone: true

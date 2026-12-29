@@ -1,0 +1,21 @@
+# dsh-audio-transcriber 运行时依赖钉版（Windows / Ubuntu 通用）
+#
+# 为什么钉版：
+#   ctranslate2 4.8.x 在本机（Intel i7-7820HQ，Kaby Lake，无 AVX-512）加载
+#   faster-whisper large-v3 时原生层直接崩（0xC0000005 访问冲突），
+#   连 `import onnxruntime` 之后的模型构造都进不去。降到 4.5.0 后正常。
+#   ctranslate2 4.5.0 依赖 pkg_resources → 需要 setuptools<81。
+#
+# 复现安装（venv 建好后）：
+#   uv pip install --python <venv>/Scripts/python.exe \
+#     --index-url https://pypi.tuna.tsinghua.edu.cn/simple \
+#     -r scripts/requirements.txt
+#
+# 版本组合为实测可用：faster-whisper 1.2.1 + ctranslate2 4.5.0 + onnxruntime 1.20.1 +
+# numpy 2.2.6 + setuptools 80.x（Python 3.12.14）。
+faster-whisper==1.2.1
+ctranslate2==4.5.0
+onnxruntime==1.20.1
+numpy<2.3
+setuptools<81
+modelscope>=1.40

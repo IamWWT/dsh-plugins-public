@@ -1,0 +1,24 @@
+- insert:
+  - id: audio
+    name: dsh-audio
+    inject:
+      - webServer
+    config:
+      tts:
+        engine: matcha
+        cpuThreads: 8
+        speed: 1.0
+        volume: 1.0
+        format: wav
+        maxCharsPerChunk: 300
+        maxChars: 8000
+        edgeEnabled: true
+        llamaBin: ""
+        timeoutMs: 3600000
+      asr:
+        modelKind: large-v3
+        cpuThreads: 16
+        computeType: int8
+        language: auto
+        vadMinSilenceMs: 400
+        maxOutputChars: 200000

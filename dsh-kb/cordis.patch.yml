@@ -1,0 +1,10 @@
+- insert:
+  - id: dsh-kb
+    name: dsh-kb
+    inject:
+      - tools
+    config:
+      kbRoot: ''
+      staleDays: 90
+      maxResults: 20
+      writeEnabled: false

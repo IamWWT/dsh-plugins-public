@@ -1,0 +1,6 @@
+- insert:
+  - id: dsh-agent-status
+    name: dsh-agent-status
+    inject:
+      - tools
+      - connection

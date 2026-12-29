@@ -1,0 +1,57 @@
+# dsh-plugins monorepo 顶层 .gitignore（2026-09-26 建仓）
+# 各插件目录内的 .gitignore 继续生效；本文件是顶层兜底。
+# 原则：第三方项目、测试环境、机器本地缓存/产物一律不入库（详见 AGENTS.md「工作区约定」）。
+
+# 第三方 / 仅本机保留（不入库）
+dsh-test/
+dsh-test-home/
+
+# 独立嵌套仓：dsh-scheduled-send 是**独立 git 仓**（public IamWWT/dsh-scheduled-send），
+# 在本仓目录里 checkout 只为就近开发；绝不能被 git add 成 gitlink（仓规禁止 gitlink）。
+
+# 大型依赖/缓存/构建产物（各插件 .gitignore 已有，此处兜底）
+# 2026-12-11 修：`node_modules/`（带斜杠）匹配不到 symlink，而本仓多个插件用
+# `node_modules -> ../dsh-agent-browser/node_modules` 共依赖，会一直显示未跟踪。
+# 去掉斜杠后既匹配目录也匹配软链。
+node_modules
+.venv*/
+pnpm-store/
+.pnpm-store/
+*.tgz
+dist/
+lib/
+test-home/
+build/
+offline-packages/
+
+# 凭据与私密文件（红线：任何真实凭据不得入库）
+.credentials*
+*.pem
+*.key
+secrets/
+
+# 顶层本地缓存/临时目录
+.pnpm-home/
+.rs-research/
+.dsh-vision-router/
+.tts-tmp/
+# 探针/发布等待等一次性脚本与本地备份（2026-10-25 补：connector/.tmp 曾躺着一个
+# store-copy-backup tar.gz，全仓 .gitignore 均未覆盖 .tmp/）
+.tmp/
+*.log
+
+# pandoc 二进制（约 157MB，超 GitHub 单文件 100MB 上限）
+# 重新获取：dsh-agent-presets/modes/office/scripts/install-pandoc.sh
+dsh-agent-presets/modes/office/scripts/bin/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+.npm-cache/
+
+# workbench-dsh-opscrew 局部验证残留（ops/ops 截图等，不入库）
+workbench-dsh-opscrew/ops/ops/
+ds-harness-remote/
+
+__pycache__/
+*.pyc

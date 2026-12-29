@@ -1,0 +1,12 @@
+- insert:
+  - id: dsh-skills-evolve
+    name: dsh-skills-evolve
+    inject:
+      - schedule
+      - sessions
+    config:
+      stateDir: ""
+      repos: []
+      time: "23:30:00"
+      timeZone: "Asia/Shanghai"
+      enabled: true
