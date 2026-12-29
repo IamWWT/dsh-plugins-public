@@ -80,11 +80,13 @@ console.log("autoCompactionEngineConfig:")
 
 check("enabled:false short-circuits everything",
   JSON.stringify(autoCompactionEngineConfig({ enabled: false, thresholdRatio: -1 })) === JSON.stringify({ enabled: false }))
-check("empty section → defaults (auto:false, 0.8, no retain keys)", (() => {
+check("empty section → defaults (auto:false, 0.9, no retain keys)", (() => {
   const got = autoCompactionEngineConfig({})
   return got.enabled === true && got.engineConfig.auto === false
-    && got.engineConfig.thresholdRatio === 0.8
-    && got.engineConfig.maxTokens === 8192
+    && got.engineConfig.thresholdRatio === 0.9
+    && got.engineConfig.maxTokens === 65536
+    && got.engineConfig.minSummaryTokens === 16384
+    && got.engineConfig.headroomTokens === 32768
     && got.engineConfig.maxOverflowRetries === 1
     && !("retainRatio" in got.engineConfig)
     && !("retainTokens" in got.engineConfig)
@@ -115,11 +117,11 @@ check("invalid retainTokens falls back to retainRatio",
 check("both retain values invalid → engine defaults apply (no retain key)",
   !("retainTokens" in autoCompactionEngineConfig({ retainTokens: "x", retainRatio: 0 }).engineConfig)
   && !("retainRatio" in autoCompactionEngineConfig({ retainTokens: "x", retainRatio: 0 }).engineConfig))
-check("invalid thresholdRatio falls back to 0.8",
-  autoCompactionEngineConfig({ thresholdRatio: -1 }).engineConfig.thresholdRatio === 0.8)
+check("invalid thresholdRatio falls back to 0.9",
+  autoCompactionEngineConfig({ thresholdRatio: -1 }).engineConfig.thresholdRatio === 0.9)
 check("invalid scalars fall back to engine defaults", (() => {
   const got = autoCompactionEngineConfig({ maxTokens: -1, maxOverflowRetries: 1.5 })
-  return got.engineConfig.maxTokens === 8192 && got.engineConfig.maxOverflowRetries === 1
+  return got.engineConfig.maxTokens === 65536 && got.engineConfig.maxOverflowRetries === 1
 })())
 check("non-object raw is treated as the default section",
   autoCompactionEngineConfig(null).enabled === true)

@@ -217,7 +217,7 @@ rmSync(initFixture, { recursive: true, force: true })
 
 const plugin = await import(join(root, 'lib/index.js'))
 assert.equal(plugin.name, 'dsh-kb')
-assert.deepEqual(plugin.inject, ['tools'])
+assert.deepEqual(plugin.inject, ['tools', 'systemPrompt'])
 assert.equal(typeof plugin.apply, 'function')
 assert.match(plugin.VERSION, /^\d+\.\d+\.\d+$/)
 

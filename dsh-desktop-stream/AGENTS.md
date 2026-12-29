@@ -8,8 +8,8 @@
    - x11vnc 只绑回环：`-localhost -noipv6`；
    - 必须密码：`-rfbauth` + 0600 临时文件 + 退出即删；口令不进 URL/argv/日志/审计；
    - 默认只读；控制需二次确认；空闲自动退回只读；断开即停流；
-   - **每个** HTTP 入口与 WS 升级都要 `ctx.connection.requestRejection(req)` —— 因为路由挂在
-     `webServer` 的 `/api/desktop-stream` 前缀上，会绕过宿主 `/api` 的 admission。
+   - **每个** HTTP 入口与 WS 升级都由宿主 `webServer` 的 `auth: 'required'` 统一鉴权（0.4.0 已移除
+     `connection.requestRejection`；路由不得声明 `auth: 'anonymous'`）。
 2. **不新增运行时依赖**：WebSocket 服务端是自研的（`src/host/ws.ts`）。要引 `ws` 之类，先证明 profile 里已有且能稳定解析。
 3. **client 产物必须非 ESM**：构建门禁断言无顶层 `import/export` + `vm.Script` classic script 校验 + 插槽名 + noVNC 内联标记。
 4. **noVNC 是 vendored 上游代码**：改 `src/vendor/novnc/**` 必须在 `src/vendor/novnc/MODIFICATIONS.md` 记录（MPL-2.0 §3.1），
@@ -18,7 +18,7 @@
 
 ## 结构速查
 
-- `src/index.ts` 接线（`inject = ['webServer','connection']`），`ctx.effect` 托管路由与进程生命周期；
+- `src/index.ts` 接线（`inject = ['webServer']`），`ctx.effect` 托管路由与进程生命周期；
 - `src/host/{config,x11vnc,ws,proxy,service,routes,audit,bin,windows}.ts` — Host 实现，**纯逻辑**（ws 编解码、
   参数映射、回环判定、窗口枚举解析、argv 组装）从 `src/index.ts` 具名再导出，供 `test/*.mjs` 直接单测；
   - `bin.ts`：可执行文件解析 + 可注入的 `Runner`（单测/冒烟不依赖真 X11）；

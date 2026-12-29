@@ -69,7 +69,7 @@ test('resolveAutoPolicy: chief works out of the box (baseline gate + addendum), 
   const chief = plugin.resolveAutoPolicy({ enabled: true }, 'chief');
   assert.equal(chief.maxRounds, 10, 'chief baseline: one checkpoint every 10 turns');
   assert.match(chief.supplement, /Coordinator addendum/, 'chief baseline carries the checkpoint addendum');
-  assert.equal(plugin.resolveAutoPolicy({ enabled: true }, 'chief').thresholdRatio, 0.8,
+  assert.equal(plugin.resolveAutoPolicy({ enabled: true }, 'chief').thresholdRatio, 0.9,
     'plugin keeps the engine default water line; the preset configures 0.5 for the host engine');
   assert.equal(plugin.resolveAutoPolicy({ enabled: true }, 'engineering').maxRounds, 0);
   assert.equal(plugin.resolveAutoPolicy({ enabled: true }, undefined).maxRounds, 0);
@@ -168,7 +168,7 @@ const startsIn = (session, turn) => session.snapshotEvents()
 
 function gateEnv(ctx, { policies, engine = withEngine } = {}) {
   const logs = { info: [], warn: [] };
-  const cfg = { enabled: true, autoCompaction: { enabled: true, policies } };
+  const cfg = { enabled: true, autoCompaction: { enabled: true, thresholdRatio: 0.75, headroomTokens: 2048, maxTokens: 8192, policies } };
   const env = {
     read: () => cfg,
     sctx: ctx,

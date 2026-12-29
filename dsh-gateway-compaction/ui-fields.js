@@ -1,7 +1,7 @@
 import { DEFAULTS } from './native-compaction.js';
 
 const key = (path, text) => `${text} 键：${path}`;
-const AUTO = Object.freeze({ thresholdRatio: 0.75, headroomTokens: 2048, maxTokens: 8192, maxOverflowRetries: 1, summarizationProvider: '', summarizationModel: '' });
+const AUTO = Object.freeze({ thresholdRatio: 0.9, headroomTokens: 32768, maxTokens: 65536, maxOverflowRetries: 1, summarizationProvider: '', summarizationModel: '' });
 
 export const GROUPS = [
   {
@@ -258,7 +258,7 @@ export const GROUPS = [
       },
       {
         path: 'autoCompaction.thresholdRatio', label: '自动触发比例', kind: 'number',
-        help: key('autoCompaction.thresholdRatio', '仅用于无内置引擎的兜底；有内置引擎时请在引擎里配置阈值。默认 0.75。'),
+        help: key('autoCompaction.thresholdRatio', '仅用于无内置引擎的兜底；有内置引擎时请在引擎里配置阈值。默认 0.9。'),
         default: AUTO.thresholdRatio, min: 0.1, max: 0.95, step: 'any',
       },
       {
@@ -273,12 +273,12 @@ export const GROUPS = [
       },
       {
         path: 'autoCompaction.headroomTokens', label: '自动触发安全余量', kind: 'number',
-        help: key('autoCompaction.headroomTokens', '宿主压力预算额外保留的空间。默认 2048。'),
+        help: key('autoCompaction.headroomTokens', '宿主压力预算额外保留的空间。默认 32768。'),
         default: AUTO.headroomTokens, min: 0, max: 1000000, unit: 'tokens',
       },
       {
         path: 'autoCompaction.maxTokens', label: '事务摘要预算', kind: 'number',
-        help: key('autoCompaction.maxTokens', '传给官方事务的输出预算。默认 8192。'),
+        help: key('autoCompaction.maxTokens', '传给官方事务的输出预算。默认 65536。'),
         default: AUTO.maxTokens, min: 128, max: 262144, unit: 'tokens',
       },
       {

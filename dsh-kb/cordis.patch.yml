@@ -3,6 +3,7 @@
     name: dsh-kb
     inject:
       - tools
+      - systemPrompt
     config:
       kbRoot: ''
       staleDays: 90

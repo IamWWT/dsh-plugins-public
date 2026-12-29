@@ -38,11 +38,11 @@ export const Config = z.object({
   })).default([]).volatile(),
   command: z.object({ enabled: z.boolean().default(true),
     newContext: z.object({ enabled: z.boolean().default(false) }).default({}) }).default({}).volatile(),
-  autoCompaction: z.object({ enabled: z.boolean().default(true), thresholdRatio: ratio(0.1, 0.95).default(0.75),
+  autoCompaction: z.object({ enabled: z.boolean().default(true), thresholdRatio: ratio(0.1, 0.95).default(0.9),
     retainRatio: ratio(0, 0.8), retainTokens: integer(0, 1000000),
     summarizationProvider: z.string().default(''), summarizationModel: z.string().default(''),
-    maxTokens: integer(128, 262144).default(8192),
-    maxOverflowRetries: integer(0, 8).default(1), headroomTokens: integer(0, 1000000).default(2048),
+    maxTokens: integer(128, 262144).default(65536),
+    maxOverflowRetries: integer(0, 8).default(1), headroomTokens: integer(0, 1000000).default(32768),
     policies: z.dict(z.object(autoPolicyFields)).default({}),
   }).default({}).volatile(),
 });
@@ -56,5 +56,10 @@ export function validateRelations(cfg) {
     const key = JSON.stringify([p.provider, p.model]);
     if (keys.has(key)) throw new Error('同一个 provider/model 不能重复配置。');
     keys.add(key);
+  }
+  const auto = cfg.autoCompaction;
+  if (auto && typeof auto.retainRatio === 'number' && typeof auto.thresholdRatio === 'number'
+    && auto.retainRatio >= auto.thresholdRatio) {
+    throw new Error('自动触发比例 thresholdRatio 必须大于保留原文比例 retainRatio。');
   }
 }

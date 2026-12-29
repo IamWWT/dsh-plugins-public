@@ -16,7 +16,7 @@ const FIXTURE = ['fixture'];
 const PROFILE_CONFIG = {
   maxTokensFloor: 3000,
   command: { newContext: { enabled: true } },
-  autoCompaction: { policies: { chief: { maxRounds: 10 } } },
+  autoCompaction: { thresholdRatio: 0.75, headroomTokens: 2048, maxTokens: 8192, policies: { chief: { maxRounds: 10 } } },
 };
 
 class FixtureAdapter extends LlmAdapter {
@@ -171,7 +171,7 @@ test('a host compaction earlier in the same turn wins: the gate yields, still on
 });
 
 test('the configured maxRounds wins over the code baseline: 3 fires on turn 4 and not on turn 11', async () => {
-  const stack = await assembly({ autoCompaction: { policies: { chief: { maxRounds: 3 } } } });
+  const stack = await assembly({ autoCompaction: { thresholdRatio: 0.75, headroomTokens: 2048, maxTokens: 8192, policies: { chief: { maxRounds: 3 } } } });
   try {
     const turn4 = buildSession(stack.ctx, { turn: 4 });
     await firePreStep(stack.ctx, turn4, 4);

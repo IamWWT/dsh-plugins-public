@@ -3,7 +3,6 @@
     name: dsh-desktop-stream
     inject:
       - webServer
-      - connection
     config:
       vncBinary: x11vnc
       display: ''

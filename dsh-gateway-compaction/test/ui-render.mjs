@@ -55,8 +55,8 @@ const baseValue = {
   ...DEFAULTS,
   command: { enabled: true, newContext: { enabled: false } },
   autoCompaction: {
-    enabled: true, thresholdRatio: 0.75, summarizationProvider: '', summarizationModel: '',
-    maxTokens: 8192, maxOverflowRetries: 1, headroomTokens: 2048,
+    enabled: true, thresholdRatio: 0.9, summarizationProvider: '', summarizationModel: '',
+    maxTokens: 65536, maxOverflowRetries: 1, headroomTokens: 32768,
   },
 };
 function makeScope({ writable = true } = {}) {

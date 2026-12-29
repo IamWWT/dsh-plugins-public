@@ -23,7 +23,7 @@ const defineTool: DefineTool = await (async () => {
 
 export const name = 'dsh-kb'
 
-export const inject = ['tools']
+export const inject = ['tools', 'systemPrompt']
 
 export const VERSION = '0.5.3'
 
@@ -218,13 +218,11 @@ export function apply(ctx: Context, rawConfig: unknown = {}): void {
   }
 
   try {
-    const sp = (ctx as unknown as { systemPrompt?: { section?: (s: unknown) => () => void } }).systemPrompt
-    if (sp?.section) {
-      ctx.effect(
-        () => sp.section!({ name: 'dsh-kb:guidance', order: 420, interpolate: false, text: GUIDANCE }),
-        'dsh-kb: guidance section',
-      )
-    }
+    const sp = (ctx as unknown as { systemPrompt: { section: (s: unknown) => () => void } }).systemPrompt
+    ctx.effect(
+      () => sp.section({ name: 'dsh-kb:guidance', order: 420, interpolate: false, text: GUIDANCE }),
+      'dsh-kb: guidance section',
+    )
   } catch {
   }
 }

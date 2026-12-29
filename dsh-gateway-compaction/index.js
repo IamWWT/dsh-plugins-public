@@ -37,12 +37,12 @@ export function autoCompactionEngineConfig(raw) {
     auto: false,
     thresholdRatio: typeof source.thresholdRatio === "number" && Number.isFinite(source.thresholdRatio) && source.thresholdRatio > 0
     ? source.thresholdRatio
-    : 0.8,
+    : 0.9,
     summarizationProvider: typeof source.summarizationProvider === "string" ? source.summarizationProvider : "",
     summarizationModel: typeof source.summarizationModel === "string" ? source.summarizationModel : "",
-    maxTokens: positiveInt(source.maxTokens, 8192),
-    minSummaryTokens: Math.min(positiveInt(source.maxTokens, 8192), 1024),
-    headroomTokens: nonNegativeInt(source.headroomTokens, 2048),
+    maxTokens: positiveInt(source.maxTokens, 65536),
+    minSummaryTokens: Math.min(positiveInt(source.maxTokens, 65536), 16384),
+    headroomTokens: nonNegativeInt(source.headroomTokens, 32768),
     maxOverflowRetries: nonNegativeInt(source.maxOverflowRetries, 1),
     retainTail: true
   };
@@ -66,14 +66,14 @@ export function resolveAutoPolicy(raw, presetId) {
   const override = typeof presetId === "string" && presetId.length > 0 && merged[presetId] ? merged[presetId] : {};
   const policy = {
     enabled: source.enabled !== false,
-    thresholdRatio: finiteNumber(override.thresholdRatio, finiteNumber(source.thresholdRatio, 0.8)),
+    thresholdRatio: finiteNumber(override.thresholdRatio, finiteNumber(source.thresholdRatio, 0.9)),
     maxRounds: Math.max(0, Math.floor(finiteNumber(override.maxRounds, finiteNumber(source.maxRounds, 0)))),
     supplement: typeof override.supplement === "string" ? override.supplement : typeof source.supplement === "string" ? source.supplement : DEFAULTS.supplement,
     supplementOn: typeof override.supplementOn === "boolean" ? override.supplementOn : source.supplementOn !== false,
     summarizationProvider: typeof override.summarizationProvider === "string" ? override.summarizationProvider : (typeof source.summarizationProvider === "string" ? source.summarizationProvider : ""),
     summarizationModel: typeof override.summarizationModel === "string" ? override.summarizationModel : (typeof source.summarizationModel === "string" ? source.summarizationModel : ""),
-    maxTokens: positiveInt(override.maxTokens, positiveInt(source.maxTokens, 8192)),
-    headroomTokens: nonNegativeInt(override.headroomTokens, nonNegativeInt(source.headroomTokens, 2048)),
+    maxTokens: positiveInt(override.maxTokens, positiveInt(source.maxTokens, 65536)),
+    headroomTokens: nonNegativeInt(override.headroomTokens, nonNegativeInt(source.headroomTokens, 32768)),
     maxOverflowRetries: nonNegativeInt(override.maxOverflowRetries, nonNegativeInt(source.maxOverflowRetries, 1)),
   };
   if (typeof override.retainTokens === "number" && Number.isFinite(override.retainTokens) && override.retainTokens >= 0)

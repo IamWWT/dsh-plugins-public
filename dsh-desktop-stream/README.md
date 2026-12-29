@@ -369,7 +369,7 @@ QualityLevel/CompressLevel 伪编码完成 —— LibVNCServer 认这两个伪�
 | 目标 | **默认窗口模式** | 只串一个窗口（`-id`），避免同屏镜像套娃；整屏保留但显式标注会套娃；`windowId` 强校验（只放行十进制/`0x`，不进任意 argv） |
 | 监听 | **只回环** | x11vnc 固定 `-localhost -noipv6`，端口随机；不额外开公网端口，对外只经 3082/既有隧道 |
 | 认证 | **必须密码** | 每次启动随机 8 位口令 → `x11vnc -storepasswd` 写进 `stateDir` 的 0600 临时文件（`-rfbauth`），进程退出/停止即删；口令**不出现在 URL、argv、审计、日志**里 |
-| 鉴权 | **复用 DSH 会话** | HTTP 与 WS 升级都调 `ctx.connection.requestRejection(req)`（复核 Host/Origin 围栏 + `dsh-auth-<authority>` cookie），未登录 401、来源不可信 403，均写审计 |
+| 鉴权 | **复用 DSH 会话** | 路由通过宿主 `webServer` 的 `auth: 'required'` 统一复核 Host/Origin 与 `dsh-auth-<authority>` cookie（0.4.0 已移除 `connection.requestRejection`），未登录 401、来源不可信 403，均写审计 |
 | 审计 | **落盘可见** | `start/stop/restart/connect/disconnect/input/auth-reject/lan-reject/auto-revoke/crash`；面板「审计」按钮可见 |
 
 ## 7. 版本五处同步

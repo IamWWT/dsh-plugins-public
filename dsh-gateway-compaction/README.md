@@ -23,7 +23,7 @@ waterfall 的 `native-compaction.js` 中间件（只接管 `purpose === 'compact
 | 降级不炸链 | 单段重试后仍失败写占位标记继续；合并失败或不收敛改用已有分片摘要收尾；`maxChunks`/`maxCalls` 仍是致命安全阀（默认 128 / 256） | `native-compaction.js` |
 | `/gateway-compact` | 手动摘要压缩，走宿主官方压缩事务（有损，原始事件仍可回查）；`command.enabled` 默认开启 | `transactions.js` |
 | `/clear-context` | 零 LLM 调用的硬重置（固定模板摘要器替换模型可见历史）；`command.newContext.enabled` **默认关闭** | `transactions.js` |
-| 无内置引擎时的自动兜底 | `autoCompaction.*`：未挂 `@deepseek-ai/dsh-compaction-basic` 的 preset，在 `agent/pre-step` 达 `thresholdRatio × 窗口`（默认 0.75）时提前压缩；请求终态瀑布收到 `CONTEXT_WINDOW_EXCEEDED` 时压缩并让 agent loop 重试（`maxOverflowRetries` 默认 1，会话空闲后重置计数）。DSH 0.4.0 起该瀑布叫 `agent/request-finish`（失败在 `reason.failure`），0.3.x 叫 `agent/request-error`（失败在 `failure`），两个监听都注册，未声明的那一个永不被调用。已挂引擎的 preset 一律不干预；归属判定 `decideBuiltInCompaction` 不确定时按「有引擎」处理 | `transactions.js`、`index.js` |
+| 无内置引擎时的自动兜底 | `autoCompaction.*`：未挂 `@deepseek-ai/dsh-compaction-basic` 的 preset，在 `agent/pre-step` 达 `thresholdRatio × 窗口`（默认 0.9）时提前压缩；请求终态瀑布收到 `CONTEXT_WINDOW_EXCEEDED` 时压缩并让 agent loop 重试（`maxOverflowRetries` 默认 1，会话空闲后重置计数）。DSH 0.4.0 起该瀑布叫 `agent/request-finish`（失败在 `reason.failure`），0.3.x 叫 `agent/request-error`（失败在 `failure`），两个监听都注册，未声明的那一个永不被调用。已挂引擎的 preset 一律不干预；归属判定 `decideBuiltInCompaction` 不确定时按「有引擎」处理 | `transactions.js`、`index.js` |
 | 设置页 | 左上角「插件 → dsh-gateway-compaction → 配置」：8 组功能域（4 组「常用」默认展开、4 组「高级」默认收起）+ 按 provider/model 精确覆盖（JSON）；仅使用宿主 token 与 primitives，页头汇总摘要模型/预算/网关间隔，草稿与保存状态可见 | `src/client.js`、`ui-fields.js` |
 
 - **窗口解析**：`chunking.contextWindows["provider/model"]` > `chunking.contextWindows[model]` >
@@ -48,7 +48,7 @@ waterfall 的 `native-compaction.js` 中间件（只接管 `purpose === 'compact
 | `chunking.*` | `enabled`(true)、`contextWindows`({})、`fallbackWindow`(32768)、`chunkRatio`(0.65)、`chunkMaxTokens`(4096)、`mergeMaxTokens`(8192)、`maxChunks`(128)、`keepRecentMessages`(10)、`keepRecentTokens`(4096)、`headroomTokens`(2048)、`safetyRatio`(0.1)、`tokenSafetyFactor`(1.2)、`maxOutputTokens`(16384)、`maxStreamInputTokens`(0)、`betweenCallsMs`(1500)、`maxMergeRounds`(8)、`maxCalls`(256)、`retries`(2)、`retryDelayMs`(1000)、`timeoutMs`(120000)、`totalTimeoutMs`(5400000) |
 | `preprocessing.*` | `dropReasoning`(true)、`maxToolArgumentChars`(2000)、`maxToolResultChars`(12000) |
 | `command` | `enabled`(true)、`newContext.enabled`(false) |
-| `autoCompaction.*` | `enabled`(true)、`thresholdRatio`(0.75)、`retainRatio`/`retainTokens`、`summarizationProvider`/`summarizationModel`、`maxTokens`(8192)、`headroomTokens`(2048)、`maxOverflowRetries`(1) |
+| `autoCompaction.*` | `enabled`(true)、`thresholdRatio`(0.9)、`retainRatio`/`retainTokens`、`summarizationProvider`/`summarizationModel`、`maxTokens`(65536)、`headroomTokens`(32768)、`maxOverflowRetries`(1) |
 
 关系约束由 `config.js` 的 `validateRelations` 强制：`summaryRoute` 与 `autoCompaction.summarization*`
 的 provider/model 必须同时填写或同时留空；`modelPolicies` 每条必须填 provider + model 且不可重复。
